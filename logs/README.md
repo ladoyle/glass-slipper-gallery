@@ -15,3 +15,4 @@ Times are US Central (CST). Personal details such as email addresses and serial 
 |---|------|-----------|
 | 01 | 2026-12-15 | [Kickoff, plan and app written](01-2026-12-15-kickoff-and-app.md) |
 | 02 | 2026-12-15 | [A name, a logo and a git repo](02-2026-12-15-name-and-repo.md) |
+| 03 | 2026-12-15 | [Tools installed and the first build](03-2026-12-15-tools-and-first-build.md) |
