@@ -2,6 +2,8 @@
 
 A Lenovo Tab M10 HD (TB-X306F) turned into a photo frame running Ubuntu Touch 24.04, made as a gift. The app is pure QML in `app/` (`app/qml/Main.qml`), packaged with clickable. The original plan and tablet specs are in `tablet-photo-frame-plan.txt`.
 
+At the start of a session, read `.claude/CHECKPOINT.md` (if it exists) for progress and next steps, and update it at the end.
+
 ## Git
 
 - The primary branch is `master`.
