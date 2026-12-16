@@ -5,3 +5,7 @@ build/
 
 # Windows download metadata
 *:Zone.Identifier
+
+# Editor folders (never commit)
+.vscode
+.idea
