@@ -1,0 +1,7 @@
+# clickable build output
+build/
+.clickable/
+*.click
+
+# Windows download metadata
+*:Zone.Identifier

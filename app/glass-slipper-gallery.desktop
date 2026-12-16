@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Glass Slipper Gallery
+Comment=A full-screen photo frame with a clock
+Exec=qmlscene %U qml/Main.qml
+Icon=assets/logo.svg
+Terminal=false
+Type=Application
+X-Lomiri-Touch=true

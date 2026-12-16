@@ -1,0 +1,36 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#345D70"/>
+      <stop offset="1" stop-color="#172D43"/>
+    </linearGradient>
+    <linearGradient id="photo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7C98B"/>
+      <stop offset="1" stop-color="#E78E69"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#bg)"/>
+
+  <rect x="39" y="34" width="178" height="180" rx="16" fill="#FFF9EF"/>
+  <rect x="49" y="44" width="158" height="137" rx="9" fill="url(#photo)"/>
+
+  <circle cx="168" cy="77" r="17" fill="#FFF0C8"/>
+
+  <path d="M49 145 L94 96 L125 130 L151 105 L207 158 L207 181 L49 181Z" fill="#557E75"/>
+  <path d="M49 160 L105 116 L139 153 L164 130 L207 164 L207 181 L49 181Z" fill="#315C58"/>
+  <path d="M49 168 Q93 145 129 162 T207 159 L207 181 L49 181Z" fill="#244A49"/>
+
+  <!-- Family silhouettes -->
+  <circle cx="108" cy="132" r="9" fill="#F7D5B0"/>
+  <path d="M94 160 Q95 141 108 141 Q122 141 123 160Z" fill="#E8B7A0"/>
+
+  <circle cx="83" cy="142" r="7" fill="#F4D0AE"/>
+  <path d="M73 163 Q74 150 83 150 Q93 150 94 163Z" fill="#F3C96E"/>
+
+  <circle cx="136" cy="143" r="7" fill="#F4D0AE"/>
+  <path d="M126 163 Q127 151 136 151 Q146 151 147 163Z" fill="#E9A1A0"/>
+
+  <rect x="102" y="192" width="52" height="5" rx="2.5" fill="#D4C6B2"/>
+</svg>

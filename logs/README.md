@@ -1,0 +1,17 @@
+# Glass Slipper Gallery: project log
+
+A running log of turning a Lenovo Tab M10 HD into a dedicated photo frame running Ubuntu Touch, made as a gift. It's kept so the build can be written up as a blog post.
+
+## How this folder works
+
+- **Milestone snapshots**: one self-contained file per milestone, named `NN-YYYY-MM-DD-short-title.md`. Each one covers where the project stands, what was done, the challenges hit and how they were solved, and what's next. Each can be read or posted on its own.
+- **`timing.md`**: a single running timeline, updated at each milestone, that tracks how long each phase takes.
+
+Times are US Central (CST). Personal details such as email addresses and serial numbers stay out of these files so they're safe to publish.
+
+## Milestones
+
+| # | Date | Milestone |
+|---|------|-----------|
+| 01 | 2026-12-15 | [Kickoff, plan and app written](01-2026-12-15-kickoff-and-app.md) |
+| 02 | 2026-12-15 | [A name, a logo and a git repo](02-2026-12-15-name-and-repo.md) |

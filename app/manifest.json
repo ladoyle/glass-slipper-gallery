@@ -1,0 +1,15 @@
+{
+    "name": "glass-slipper-gallery.technoise",
+    "description": "Glass Slipper Gallery: a full-screen photo frame with a clock",
+    "architecture": "all",
+    "title": "Glass Slipper Gallery",
+    "hooks": {
+        "glass-slipper-gallery": {
+            "apparmor": "glass-slipper-gallery.apparmor",
+            "desktop": "glass-slipper-gallery.desktop"
+        }
+    },
+    "version": "1.0.0",
+    "maintainer": "TechNoise <technoise@gmail.com>",
+    "framework": "ubuntu-touch-24.04-1.x"
+}

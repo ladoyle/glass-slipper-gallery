@@ -1,0 +1,96 @@
+TABLET PHOTO FRAME - SPECS AND PLAN
+Last updated: 2026-12-16
+
+============================================================
+1. THE TABLET
+============================================================
+Model:          Lenovo Tab M10 HD, 10.1"
+Model code:     TB-X306F (4GB/64GB, Wi-Fi). This is the model the
+                Ubuntu Touch port lists for your specs. Confirm it in
+                Settings > About tablet.
+Processor:      MediaTek Helio P22T
+RAM:            4 GB LPDDR4X (soldered)
+Storage:        64 GB
+Android version:    unknown (not recorded yet)
+Build number:       unknown (not recorded yet)
+Screen resolution:  unknown (not recorded yet)
+Bootloader:         unknown (assumed stock/locked)
+
+Linux support:  Official Ubuntu Touch port (Ubuntu 24.04 based)
+                https://devices.ubuntu-touch.io/device/amar-row-wifi
+                Touch, rotation, Wi-Fi, Bluetooth, audio, cameras and
+                charging all work on this port. No postmarketOS port
+                was found, so Ubuntu Touch is the route.
+
+============================================================
+2. WHAT THE FRAME WILL DO
+============================================================
+- Show 12 shuffled photos, 10 seconds each, cross-fading between them
+- Small see-through time overlay (12-hour) in the top right corner
+  of the photos
+- Then a full-screen 12-hour clock with the date for 1 minutes
+- Then the next 12 photos, and repeat
+- No weather
+- Keeps the screen on
+- Reads photos from Pictures/Frame on the tablet
+  (/home/phablet/Pictures/Frame)
+
+============================================================
+3. YOUR SETUP
+============================================================
+- Windows PC running Claude Code inside Ubuntu (WSL)
+- Tablet reached over adb, either:
+    a) USB passed into WSL with usbipd-win, or
+    b) adb over Wi-Fi
+- Tip: fastboot (step 2) is often easier to run from Windows itself
+  (Android platform-tools for Windows), since the USB device changes
+  when the tablet reboots into bootloader mode and usbipd has to
+  re-attach it.
+
+============================================================
+4. THE PLAN
+============================================================
+STEP 1 - Back up and check firmware
+  - Copy off anything you want to keep. Step 2 wipes the tablet.
+  - Settings > About tablet: note the Android version and build
+    number. The installer needs stock Android 11. If it is not on
+    Android 11, flash the stock Android 11 package linked from the
+    Ubuntu Touch device page.
+  - Tap Build number 7 times to enable Developer options.
+  - In Developer options turn on USB debugging and OEM unlocking
+    (connect to Wi-Fi first if OEM unlocking is greyed out).
+  - Plug the tablet into the PC with USB-C and check `adb devices`.
+
+STEP 2 - Unlock the bootloader
+  - adb reboot bootloader
+  - fastboot flashing unlock_critical
+  - Confirm on the tablet screen. This erases all data.
+
+STEP 3 - Install Ubuntu Touch 24.04
+  - Run the UBports Installer on the PC (Windows build is simplest).
+  - Pick 24.04 Stable and tick "Erase user data".
+  - Finish first-time setup on the tablet (Wi-Fi, time zone).
+
+STEP 4 - Install the photo frame app and add photos
+  - The app is already written: project folder photo-frame/
+    (Ubuntu Touch "clickable" QML app, main file qml/Main.qml).
+    Timings are set at the top of Main.qml.
+  - Build and install from WSL:
+        clickable build
+        clickable install
+    (or copy the .click file to the tablet and install it with the
+    OpenStore app)
+  - Copy photos into Pictures/Frame on the tablet, for example:
+        adb push *.jpg /home/phablet/Pictures/Frame/
+  - Open Photo Frame and check it cycles correctly.
+  - Set it to start on boot (still to do; not built yet).
+
+============================================================
+5. OPEN ITEMS / KNOWN UNKNOWNS
+============================================================
+- Android version, build number and screen resolution: not recorded.
+- The app has not been run on the tablet yet, so expect a tweak or
+  two at step 4.
+- The app's manifest targets the ubuntu-sdk-20.04-qml framework;
+  this may need updating for Ubuntu Touch 24.04.
+- Auto-start on boot is planned but not set up yet.
