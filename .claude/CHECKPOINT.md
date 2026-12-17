@@ -1,6 +1,6 @@
 # Checkpoint: Glass Slipper Gallery
 
-Saved 2026-12-15 23:33 CST, at the end of the tools and first-build session.
+Saved 2026-12-17 00:01 CST, end of day 2: Ubuntu Touch installed, app install next.
 
 ## Done
 
@@ -14,18 +14,32 @@ Saved 2026-12-15 23:33 CST, at the end of the tools and first-build session.
   - AppArmor `policy_version` is `2404.1` (not `24.04`).
   - `skip_review: true` in `clickable.yaml`, because `picture_files_read` is a reserved group. `clickable review` shows it as the only error. That's expected for sideloading.
 - [x] `.vscode` and `.idea` are in `.gitignore`.
-- [x] Logs: milestones 01 to 03 and `timing.md` are up to date.
+- [x] Tablet step 1 done: backed up, Developer options, USB debugging and OEM unlocking on. `adb devices` works from Windows PowerShell (platform-tools), with USB mode set to PTP. WSL can't see the tablet without `usbipd`.
+- [x] Tablet recorded: Android 11, build `TB-X306F_S230940_240402_BMP`, 1280x800. Battery about 53-57% of the 5,000 mAh design, health good (estimates, see log 04). Check for case swelling before gifting.
+- [x] Bootloader unlocked with `fastboot flashing unlock_critical` (run from Windows), confirmed on the tablet. The tablet was wiped and booted to Android's setup screen.
+- [x] **Ubuntu Touch 24.04 stable installed** with the UBports Installer (Windows). The tablet finished its first-boot updates. Wi-Fi and time zone setup on the tablet may still be pending; check.
+  - Gotchas: don't touch the Touch recovery menu while the installer pushes files (pressing Reboot dropped the connection; closing and reopening the installer fixed it). On the Android side, USB mode must be PTP for `adb devices` to list the tablet.
+- [x] Logs: milestones 01 to 06 and `timing.md` are up to date.
 
 ## Next steps
 
-1. **Tablet steps 1 to 3 from the plan** (the user does these, Claude guides): back up, record the Android version, build number and screen resolution, unlock the bootloader, install Ubuntu Touch. Windows tools needed: UBports Installer, Android platform-tools, `usbipd` (optional).
-2. **On the tablet:** confirm the framework (`ls /usr/share/click/frameworks/`) and that the app can read `/home/phablet/Pictures/Frame` with `picture_files_read` once sideloaded. Fix the manifest if needed. Install the app and push photos.
-3. Optional before then: preview the QML on the desktop with `qmlscene` (check the QML modules for quick, window and folderlistmodel).
-4. **Start on boot** (deferred until the app runs on the tablet).
-5. Add a log milestone and update `logs/timing.md` after each step.
+1. **On the tablet:** finish setup if needed (Wi-Fi, time zone). Turn on Developer mode (Settings > About) so `adb` works, and check `adb devices` from Windows PowerShell. Skip a PIN (unsupported on this device).
+2. **Check the framework:** `adb shell ls /usr/share/click/frameworks/`. Fix the manifest if `ubuntu-touch-24.04-1.x` isn't there.
+3. **Sideload the app** (`clickable install` or push the `.click` file; the tablet isn't visible from WSL without `usbipd`, so the Windows route may be easier). Check it can read `/home/phablet/Pictures/Frame` with `picture_files_read`.
+4. **Photos:** `adb push` JPEGs to `/home/phablet/Pictures/Frame/`. iPhone HEIC photos are skipped by the app's filter (`Main.qml:44`) and probably can't be decoded, so convert them to JPEG (about 1280x800) first. Ask before installing a converter (ImageMagick or `heif-convert`). Idea: a script that converts, resizes and pushes a folder.
+5. Optional: preview the QML with `qmlscene` first.
+6. **Start on boot** (deferred until the app runs on the tablet).
+7. **Check the tablet case for battery swelling** before gifting.
+8. Add a log milestone and update `logs/timing.md` after each step.
+
+## Future ideas (not started)
+
+- In-app settings screen (timings, clock style, folder) using `Qt.labs.settings` or `QtQuick.LocalStorage`.
+- Custom clock animations, tested for performance on the tablet's chip.
+- Easier photo adding than a USB cable and `adb push`: MTP, `scp` over Wi-Fi, or an in-app option.
 
 ## Open questions
 
 - Framework `ubuntu-touch-24.04-1.x` isn't confirmed on a real device.
-- The tablet's Android version, build number and screen resolution aren't recorded yet.
+- Whether `adb` works on Ubuntu Touch from Windows, and what the tablet looks like after first boot, are unchecked.
 - Whether a sideloaded app gets `picture_files_read` without store vetting is untested.

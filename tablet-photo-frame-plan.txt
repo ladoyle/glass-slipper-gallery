@@ -11,10 +11,14 @@ Model code:     TB-X306F (4GB/64GB, Wi-Fi). This is the model the
 Processor:      MediaTek Helio P22T
 RAM:            4 GB LPDDR4X (soldered)
 Storage:        64 GB
-Android version:    unknown (not recorded yet)
-Build number:       unknown (not recorded yet)
-Screen resolution:  unknown (not recorded yet)
-Bootloader:         unknown (assumed stock/locked)
+Android version:    11
+Build number:       TB-X306F_S230940_240402_BMP
+Screen resolution:  1280x800
+Bootloader:         stock/locked (not unlocked yet)
+Battery:            5,000 mAh design. Android 11 readings on 2026-12-16
+                    put the full capacity at about 2.65-2.85 Ah (53-57%),
+                    health good, 23 C. The tablet's own charge_full_design
+                    value (285000) is bogus, so these are estimates.
 
 Linux support:  Official Ubuntu Touch port (Ubuntu 24.04 based)
                 https://devices.ubuntu-touch.io/device/amar-row-wifi
