@@ -1,6 +1,6 @@
 # Checkpoint: Glass Slipper Gallery
 
-Saved 2026-12-17 00:01 CST, end of day 2: Ubuntu Touch installed, app install next.
+Saved 2026-12-18 11:40 CST, day 3: photo upload script and skill added. App install next.
 
 ## Done
 
@@ -19,14 +19,17 @@ Saved 2026-12-17 00:01 CST, end of day 2: Ubuntu Touch installed, app install ne
 - [x] Bootloader unlocked with `fastboot flashing unlock_critical` (run from Windows), confirmed on the tablet. The tablet was wiped and booted to Android's setup screen.
 - [x] **Ubuntu Touch 24.04 stable installed** with the UBports Installer (Windows). The tablet finished its first-boot updates. Wi-Fi and time zone setup on the tablet may still be pending; check.
   - Gotchas: don't touch the Touch recovery menu while the installer pushes files (pressing Reboot dropped the connection; closing and reopening the installer fixed it). On the Android side, USB mode must be PTP for `adb devices` to list the tablet.
-- [x] Logs: milestones 01 to 06 and `timing.md` are up to date.
+- [x] **Photo upload script** `scripts/push-photos.sh` (WSL): HEIC/other formats to JPEG, auto-rotate, longest side 1280 px, `adb push` to `/home/phablet/Pictures/Frame`, skips names already there. Prefers Windows `adb.exe` via WSL interop (no usbipd), falls back to Linux `adb`; `--connect IP` for Wi-Fi, `--dry-run`, `--out DIR`. Tested here with a fake adb only.
+  - WSL needs `sudo apt install imagemagick libheif-plugin-libde265` (HEVC decoder for HEIC). Not installed on the user's PC yet.
+- [x] **Claude skill** `.claude/skills/push-photos/SKILL.md` runs the script (dry run first).
+- [x] Logs: milestones 01 to 07 and `timing.md` are up to date.
 
 ## Next steps
 
 1. **On the tablet:** finish setup if needed (Wi-Fi, time zone). Turn on Developer mode (Settings > About) so `adb` works, and check `adb devices` from Windows PowerShell. Skip a PIN (unsupported on this device).
 2. **Check the framework:** `adb shell ls /usr/share/click/frameworks/`. Fix the manifest if `ubuntu-touch-24.04-1.x` isn't there.
 3. **Sideload the app** (`clickable install` or push the `.click` file; the tablet isn't visible from WSL without `usbipd`, so the Windows route may be easier). Check it can read `/home/phablet/Pictures/Frame` with `picture_files_read`.
-4. **Photos:** `adb push` JPEGs to `/home/phablet/Pictures/Frame/`. iPhone HEIC photos are skipped by the app's filter (`Main.qml:44`) and probably can't be decoded, so convert them to JPEG (about 1280x800) first. Ask before installing a converter (ImageMagick or `heif-convert`). Idea: a script that converts, resizes and pushes a folder.
+4. **Photos:** run `./scripts/push-photos.sh <folder>` (or the push-photos skill). Check real iPhone HEICs come out upright and that adb over Wi-Fi works on Ubuntu Touch (both untested).
 5. Optional: preview the QML with `qmlscene` first.
 6. **Start on boot** (deferred until the app runs on the tablet).
 7. **Check the tablet case for battery swelling** before gifting.
@@ -36,7 +39,7 @@ Saved 2026-12-17 00:01 CST, end of day 2: Ubuntu Touch installed, app install ne
 
 - In-app settings screen (timings, clock style, folder) using `Qt.labs.settings` or `QtQuick.LocalStorage`.
 - Custom clock animations, tested for performance on the tablet's chip.
-- Easier photo adding than a USB cable and `adb push`: MTP, `scp` over Wi-Fi, or an in-app option.
+- Easier photo adding without the PC: MTP, `scp` over Wi-Fi, or an in-app option. (The upload script covers the PC route.)
 
 ## Open questions
 

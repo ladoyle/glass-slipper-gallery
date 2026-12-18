@@ -19,3 +19,4 @@ Times are US Central (CST). Personal details such as email addresses and serial 
 | 04 | 2026-12-16 | [Tablet backed up, connected and checked](04-2026-12-16-tablet-prep.md) |
 | 05 | 2026-12-16 | [Bootloader unlocked](05-2026-12-16-bootloader-unlocked.md) |
 | 06 | 2026-12-17 | [Ubuntu Touch installed](06-2026-12-17-ubuntu-touch-installed.md) |
+| 07 | 2026-12-18 | [A one-command photo upload script](07-2026-12-18-photo-upload-script.md) |

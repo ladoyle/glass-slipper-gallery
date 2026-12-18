@@ -13,6 +13,8 @@ An old Android tablet (a Lenovo Tab M10 HD, TB-X306F) given a second life as a d
 |---|---|
 | `app/` | The Ubuntu Touch app: pure QML, packaged with [clickable](https://clickable-ut.dev) |
 | `app/qml/Main.qml` | The whole app. Timings are settings at the top of the file. |
+| `scripts/push-photos.sh` | Converts photos (HEIC too), fixes rotation, shrinks them and pushes them to the tablet |
+| `.claude/skills/push-photos/` | Claude Code skill for moving photos to the tablet |
 | `logs/` | The build log: milestone snapshots and a timing report |
 | `tablet-photo-frame-plan.txt` | The original plan and tablet specs |
 
@@ -23,5 +25,15 @@ From `app/`, with the tablet connected over adb:
 ```
 clickable build
 clickable install
-adb push *.jpg /home/phablet/Pictures/Frame/
 ```
+
+## Adding photos
+
+From the repo root in WSL, with the tablet plugged in (or `--connect <tablet IP>` for Wi-Fi):
+
+```
+./scripts/push-photos.sh --dry-run /mnt/c/Users/me/Pictures/Frame-photos   # see what it would do
+./scripts/push-photos.sh /mnt/c/Users/me/Pictures/Frame-photos
+```
+
+It turns iPhone HEIC photos and other formats into JPEGs, rotates them upright, shrinks them to 1280 px, and copies them to `/home/phablet/Pictures/Frame`, skipping any already there. It uses Windows `adb.exe` from Android platform-tools when it can, so WSL needs no USB setup. One-time WSL setup: `sudo apt install imagemagick libheif-plugin-libde265`. See `--help` for options.
