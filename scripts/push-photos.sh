@@ -137,6 +137,7 @@ find_adb() {
   # Windows adb.exe through WSL interop first: Windows already sees USB devices.
   if command -v adb.exe >/dev/null 2>&1; then candidates+=("$(command -v adb.exe)"); fi
   for c in /mnt/c/platform-tools/adb.exe \
+           "/mnt/c/Program Files/platform-tools/adb.exe" \
            /mnt/c/Android/platform-tools/adb.exe \
            /mnt/c/Users/*/platform-tools/adb.exe \
            /mnt/c/Users/*/Downloads/platform-tools/adb.exe \
