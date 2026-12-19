@@ -1,6 +1,6 @@
 # Checkpoint: Glass Slipper Gallery
 
-Saved 2026-12-18 23:47 CST: the frame works on the tablet. Start on boot is next.
+Saved 2026-12-18 23:53 CST: paused. The tablet works as a photo frame; the user will come back later.
 
 ## Done
 
@@ -9,6 +9,7 @@ Saved 2026-12-18 23:47 CST: the frame works on the tablet. Start on boot is next
 - [x] Named **Glass Slipper Gallery**, package id `glass-slipper-gallery.technoise`. Logo at `app/assets/logo.svg`.
 - [x] Project folder renamed to `glass-slipper-gallery`.
 - [x] Tools: `adb`, `fastboot`, `pipx`, `clickable` 8.10.0, `qmlscene`, Docker Desktop (WSL integration) all work.
+  - Windows platform-tools (`adb`, `fastboot`) are now in `C:\Program Files\platform-tools`, on the Windows PATH (added by the user on day 3).
   - `clickable setup` isn't needed with Docker Desktop (it looks for `docker.service`). `CLICKABLE_SKIP_DOCKER_CHECKS=1` is in `~/.bashrc`.
 - [x] `clickable build` in `app/` succeeds and makes `build/all/app/glass-slipper-gallery.technoise_1.0.0_all.click`.
   - AppArmor `policy_version` is `2404.1` (not `24.04`).
@@ -31,8 +32,8 @@ Saved 2026-12-18 23:47 CST: the frame works on the tablet. Start on boot is next
 3. ~~Confirm on the tablet~~ Done: 1.0.1 installed, 6 photos show, screen stays on with the system set to sleep. (User had set idle sleep to Never as a stopgap, then shortened it to test.)
 4. ~~Photos~~ `scripts/push-photos.sh` works over USB on the real tablet (6 photos, HEICs upright after conversion). Wi-Fi adb is still untested.
 5. Optional: preview the QML with `qmlscene` first.
-6. **Start on boot** (next up).
-7. **Check the tablet case for battery swelling** before gifting.
+6. **Start on boot** (next up). First ask the user to restart the tablet and report whether it asks for the PIN and where it lands.
+7. **Before gifting:** change the PIN, add the real photos, check the case for battery swelling.
 8. Add a log milestone and update `logs/timing.md` after each step.
 
 ## Future ideas (not started)
@@ -41,7 +42,7 @@ Saved 2026-12-18 23:47 CST: the frame works on the tablet. Start on boot is next
 - Custom clock animations, tested for performance on the tablet's chip.
 - Easier photo adding without the PC: MTP, `scp` over Wi-Fi, or an in-app option. (The upload script covers the PC route.)
 
-- User request (not needed before gifting): simplify getting photos from an iPhone to the frame, without the PC, cable and conversion script. Also wants configurable image timing and animations behind the clock screen.
+- User request (not needed before gifting): simplify getting photos from an iPhone to the frame, without the PC, cable and conversion script. Also wants configurable image timing and animations behind the clock screen. Open for design: same Wi-Fi or remote adding, and whether the recipient adds photos too (asked, not yet answered).
 
 ## Open questions
 

@@ -10,6 +10,7 @@ Glass Slipper Gallery is installed on the tablet and shows up in the app drawer.
 
 - Finished tablet setup: Wi-Fi, time zone and Developer mode.
 - Updated Ubuntu Touch to 24.04-2.3 from the tablet's System Settings.
+- Moved the Android platform-tools (`adb`, `fastboot`) from a local folder to a proper install in `C:\Program Files\platform-tools`, added to the Windows PATH.
 - Confirmed `adb` works from Windows against Ubuntu Touch.
 - Checked the app frameworks on the device. `ubuntu-touch-24.04-1.x`, which the app asks for, is there alongside `2.x`.
 - Copied the `.click` package to the tablet and installed it.

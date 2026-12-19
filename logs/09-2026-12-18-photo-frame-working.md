@@ -23,3 +23,11 @@ The frame works on the tablet: photos cross-fade and the app keeps the screen on
 1. Start the app when the tablet boots.
 2. Try adding photos over Wi-Fi.
 3. Before gifting: change the PIN and check the case for battery swelling.
+
+## Later ideas
+
+The project is paused here, with a working frame. For later:
+
+- **Easier photo adding.** Today it takes phone, then PC, then a cable and the upload script. Options to explore (none tested): an upload page over Wi-Fi, or a sync service. Open questions: whether photos will be added from the same Wi-Fi as the frame or from elsewhere, and who should be able to add them.
+- **Settings in the app,** such as how long each photo shows.
+- **Animations behind the clock screen,** checked for smoothness on this tablet.
