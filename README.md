@@ -4,7 +4,7 @@ An old Android tablet (a Lenovo Tab M10 HD, TB-X306F) given a second life as a d
 
 - Shuffled photos, 12 per round, 10 seconds each, with soft cross-fades
 - A small 12-hour clock in the corner of the photos
-- A full-screen clock with the date for one minute between rounds
+- A full-screen 8-bit storybook clock with the date for one minute between rounds, with a midnight surprise
 - Works fully offline, with photos stored on the tablet
 
 ## Layout

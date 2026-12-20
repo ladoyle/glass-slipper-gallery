@@ -25,3 +25,4 @@ Times are US Central (CST). Personal details such as email addresses and serial 
 | 10 | 2026-12-19 | [A pixel-art title screen](10-2026-12-19-pixel-title-screen.md) |
 | 11 | 2026-12-19 | [The frame starts on boot](11-2026-12-19-start-on-boot.md) |
 | 12 | 2026-12-19 | [No more duplicates, and the real photos are on](12-2026-12-19-duplicates-and-real-photos.md) |
+| 13 | 2026-12-19 | [A storybook clock](13-2026-12-19-storybook-clock.md) |

@@ -33,6 +33,19 @@ Window {
     property bool roundStarted: false    // first photo of this round has loaded
     property bool running: false
     property bool booting: true          // start-up title animation is playing
+    // The clock takes over from 11:59:30 PM until 12:01 AM.
+    readonly property bool midnight:
+        (now.getHours() === 23 && now.getMinutes() === 59 && now.getSeconds() >= 30)
+        || (now.getHours() === 0 && now.getMinutes() === 0)
+
+    onMidnightChanged: {
+        if (booting || !running)
+            return
+        if (midnight)
+            showClock()
+        else
+            startRound()
+    }
 
     // ---------- Photo list ----------
     FolderListModel {
@@ -87,6 +100,10 @@ Window {
 
     // ---------- Sequence ----------
     function startRound() {
+        if (midnight) {
+            showClock()
+            return
+        }
         mode = "photos"
         shownInRound = 0
         roundStarted = false
@@ -94,7 +111,7 @@ Window {
     }
 
     function nextPhoto() {
-        if (files.count === 0)
+        if (files.count === 0 || mode !== "photos")
             return
         if (shownInRound >= Math.min(photosPerRound, files.count)) {
             showClock()
@@ -116,7 +133,10 @@ Window {
     function showClock() {
         slideTimer.stop()
         mode = "clock"
-        clockTimer.restart()
+        if (midnight)
+            clockTimer.stop()        // midnight ends the clock instead
+        else
+            clockTimer.restart()
     }
 
     function photoReady(img) {
@@ -222,39 +242,14 @@ Window {
 
     // ---------- Full-screen clock ----------
     // Also covers the gap while the first photo of a round loads.
-    Item {
+    ClockScene {
         anchors.fill: parent
+        now: root.now
+        active: root.mode === "clock"
+        midnight: root.midnight
         opacity: (files.count > 0 && (root.mode === "clock" || !root.roundStarted)) ? 1 : 0
+        visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: root.fadeMs } }
-
-        Column {
-            anchors.centerIn: parent
-            spacing: root.height * 0.02
-
-            Row {
-                anchors.horizontalCenter: parent.horizontalCenter
-                spacing: root.height * 0.02
-                Text {
-                    text: Qt.formatTime(root.now, "h:mm")
-                    color: "white"
-                    font.pixelSize: Math.round(root.height * 0.30)
-                    font.weight: Font.Light
-                }
-                Text {
-                    anchors.baseline: parent.children[0].baseline
-                    text: Qt.formatTime(root.now, "AP")
-                    color: "#b3ffffff"
-                    font.pixelSize: Math.round(root.height * 0.08)
-                }
-            }
-
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: Qt.formatDate(root.now, "dddd, MMMM d, yyyy")
-                color: "#ccffffff"
-                font.pixelSize: Math.round(root.height * 0.06)
-            }
-        }
     }
 
     // ---------- Title screen ----------

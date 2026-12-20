@@ -1,6 +1,6 @@
 # Checkpoint: Glass Slipper Gallery
 
-Saved 2026-12-19 22:40 CST: real photos (60) are on the frame; final checks before gifting remain.
+Saved 2026-12-19 23:23 CST: storybook clock (1.2.0) confirmed on the tablet; final checks before gifting remain.
 
 ## Done
 
@@ -24,9 +24,11 @@ Saved 2026-12-19 22:40 CST: real photos (60) are on the frame; final checks befo
   - WSL needs `sudo apt install imagemagick libheif-plugin-libde265` (HEVC decoder for HEIC). Not installed on the user's PC yet.
 - [x] **Claude skill** `.claude/skills/push-photos/SKILL.md` runs the script (dry run first).
 - [x] Pixel title screen (`app/qml/TitleScreen.qml`): 5 s start animation, also shown with no photos or when all fail. Version 1.1.0 installed.
-- [x] Logs: milestones 01 to 12 and `timing.md` are up to date.
+- [x] Logs: milestones 01 to 13 and `timing.md` are up to date.
 
 - [x] Duplicate detection in `scripts/push-photos.sh` (3 of 64 bits, same shape). Real photos uploaded: 60 on the frame.
+
+- [x] Storybook clock (`app/qml/ClockScene.qml`, art from `scripts/make-clock-art.py`), midnight pumpkin and mice. Version 1.2.0 installed; midnight not yet watched on the tablet.
 
 ## Next steps
 
