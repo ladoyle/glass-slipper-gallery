@@ -1,0 +1,11 @@
+[Unit]
+Description=Open Glass Slipper Gallery after start-up
+After=lomiri-full-greeter.service
+
+[Service]
+Type=simple
+# The pause gives the shell time to be ready. The app ID includes the version, so look it up.
+ExecStart=/bin/sh -c 'sleep 20; exec lomiri-app-launch "$$(lomiri-app-launch-appids | grep "^glass-slipper-gallery.technoise_" | head -n 1)"'
+
+[Install]
+WantedBy=graphical-session.target

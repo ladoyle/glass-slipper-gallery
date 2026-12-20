@@ -1,6 +1,6 @@
 # Checkpoint: Glass Slipper Gallery
 
-Saved 2026-12-19 22:06 CST: title screen (1.1.0) confirmed on the tablet; start on boot is next.
+Saved 2026-12-19 22:40 CST: real photos (60) are on the frame; final checks before gifting remain.
 
 ## Done
 
@@ -24,7 +24,9 @@ Saved 2026-12-19 22:06 CST: title screen (1.1.0) confirmed on the tablet; start 
   - WSL needs `sudo apt install imagemagick libheif-plugin-libde265` (HEVC decoder for HEIC). Not installed on the user's PC yet.
 - [x] **Claude skill** `.claude/skills/push-photos/SKILL.md` runs the script (dry run first).
 - [x] Pixel title screen (`app/qml/TitleScreen.qml`): 5 s start animation, also shown with no photos or when all fail. Version 1.1.0 installed.
-- [x] Logs: milestones 01 to 10 and `timing.md` are up to date.
+- [x] Logs: milestones 01 to 12 and `timing.md` are up to date.
+
+- [x] Duplicate detection in `scripts/push-photos.sh` (3 of 64 bits, same shape). Real photos uploaded: 60 on the frame.
 
 ## Next steps
 
@@ -33,8 +35,8 @@ Saved 2026-12-19 22:06 CST: title screen (1.1.0) confirmed on the tablet; start 
 3. ~~Confirm on the tablet~~ Done: 1.0.1 installed, 6 photos show, screen stays on with the system set to sleep. (User had set idle sleep to Never as a stopgap, then shortened it to test.)
 4. ~~Photos~~ `scripts/push-photos.sh` works over USB on the real tablet (6 photos, HEICs upright after conversion). Wi-Fi adb is still untested.
 5. Optional: preview the QML with `qmlscene` first.
-6. **Start on boot** (next up). First ask the user to restart the tablet and report whether it asks for the PIN and where it lands.
-7. **Before gifting:** change the PIN, add the real photos, check the case for battery swelling.
+6. ~~Start on boot~~ Done: `scripts/glass-slipper-gallery-autostart.service`, enabled on the tablet. PIN kept so Developer mode stays on.
+7. **Before gifting:** change the PIN, watch a full pass of the photos, check the case for battery swelling, overnight run. (Photos are added.)
 8. Add a log milestone and update `logs/timing.md` after each step.
 
 ## Future ideas (not started)

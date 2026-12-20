@@ -36,4 +36,4 @@ From the repo root in WSL, with the tablet plugged in (or `--connect <tablet IP>
 ./scripts/push-photos.sh /mnt/c/Users/me/Pictures/Frame-photos
 ```
 
-It turns iPhone HEIC photos and other formats into JPEGs, rotates them upright, shrinks them to 1280 px, and copies them to `/home/phablet/Pictures/Frame`, skipping any already there. It uses Windows `adb.exe` from Android platform-tools when it can, so WSL needs no USB setup. One-time WSL setup: `sudo apt install imagemagick libheif-plugin-libde265`. See `--help` for options.
+It turns iPhone HEIC photos and other formats into JPEGs, rotates them upright, shrinks them to 1280 px, and copies them to `/home/phablet/Pictures/Frame`, skipping duplicates, including the same picture saved in another format or size. It uses Windows `adb.exe` from Android platform-tools when it can, so WSL needs no USB setup. One-time WSL setup: `sudo apt install imagemagick libheif-plugin-libde265`. See `--help` for options.

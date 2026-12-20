@@ -22,6 +22,8 @@ How long the photo frame project takes, phase by phase. Times are US Central (CS
 | 2026-12-18 23:47 | Test photos showing and the app keeping the screen on (version 1.0.1) |
 | 2026-12-18 23:53 | Work logged and project paused with a working frame |
 | 2026-12-19 22:06 | Pixel title screen (version 1.1.0) designed, built, installed and confirmed on the tablet |
+| 2026-12-19 22:20 | Start on boot working |
+| 2026-12-19 22:40 | Duplicate detection added and the real photos uploaded (60 on the frame) |
 
 ## Phases
 
@@ -36,6 +38,7 @@ How long the photo frame project takes, phase by phase. Times are US Central (CS
 | 5. Build, install and test the app | 12-15 23:20 | | | Installed (12-18); photos and screen-on confirmed with 1.0.1 |
 | 5b. Photo upload script | 12-18 11:29 | 12-18 11:40 | ~11 min | HEIC conversion, rotation, resize and adb push in one command, plus a Claude skill |
 | 5c. Pixel title screen | 12-19 | 12-19 22:06 | not tracked | Design, start-up animation, version 1.1.0 |
-| 6. Start on boot and finishing touches | | | | |
+| 5d. Duplicate detection and real photos | 12-19 | 12-19 22:40 | not tracked | Look-alike check in the upload script |
+| 6. Start on boot and finishing touches | 12-19 | | | Start on boot working and photos added; PIN and checks remain |
 
-**Elapsed so far:** about 100 h 40 min (12-15 17:27 → 12-19 22:06), including breaks and the night between sessions. Hands-on time is far less.
+**Elapsed so far:** about 101 h 13 min (12-15 17:27 → 12-19 22:40), including breaks and the night between sessions. Hands-on time is far less.

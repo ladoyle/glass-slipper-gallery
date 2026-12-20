@@ -23,6 +23,7 @@ set -euo pipefail
 DEST_DIR="/home/phablet/Pictures/Frame"
 MAX_SIDE=1280
 QUALITY=85
+MAX_DIFF=3   # duplicates: at most this many of 64 fingerprint bits differ
 SERIAL=""
 CONNECT=""
 OUT_DIR=""
@@ -36,7 +37,8 @@ usage() {
 Usage: push-photos.sh [options] PATH...
 
 PATH can be photo files or folders (folders are searched recursively).
-Photos already on the tablet (same file name) are skipped.
+Duplicates are skipped: a photo that looks the same as one already on the tablet,
+or as another in this upload (also when saved in another format or size).
 
 Options:
   -c, --connect IP[:PORT]  Connect to the tablet over Wi-Fi first (port 5555 by default).
@@ -44,8 +46,8 @@ Options:
   -o, --out DIR            Only convert, into DIR. Don't touch the tablet.
   -m, --max-side N         Longest side in pixels (default 1280).
   -q, --quality N          JPEG quality, 1-100 (default 85).
-  -f, --force              Push even if a photo with the same name is already on the tablet.
-  -n, --dry-run            Show what would be converted and pushed, and change nothing.
+  -f, --force              Push even if it looks like a duplicate.
+  -n, --dry-run            Show what would be added and skipped, and change nothing.
   -h, --help               Show this help.
 
 Environment:
@@ -195,10 +197,6 @@ tablet() { "${ADB[@]}" shell "$@" | tr -d '\r'; }
 # Windows adb.exe needs Windows paths, and reads Windows folders fastest, so
 # stage converted files in the Windows temp folder when using it.
 make_workdir() {
-  if [[ -n "$OUT_DIR" ]]; then
-    mkdir -p "$OUT_DIR"; WORK="$(cd "$OUT_DIR" && pwd)"; KEEP_WORK=1; return
-  fi
-  KEEP_WORK=0
   if [[ $USING_WINDOWS_ADB == 1 ]]; then
     local wintemp
     # cd away from the Linux folder so cmd.exe doesn't warn about a UNC path.
@@ -226,43 +224,84 @@ if [[ -z "$OUT_DIR" ]]; then
   info "${#ON_TABLET[@]} photo(s) already on the tablet in $DEST_DIR"
 fi
 
-# ---- plan names -------------------------------------------------------------
+# ---- duplicate detection ----------------------------------------------------
 
-# Target name: same base name, .jpg. Two sources with the same base name
-# (IMG_0001.HEIC in two folders) get -2, -3 ... added.
-declare -A TAKEN=()
-TODO_SRC=(); TODO_NAME=()
-skipped=0
-for src in "${SOURCES[@]}"; do
-  base="$(basename "$src")"; base="${base%.*}"
-  name="$base.jpg"; n=2
-  while [[ -n "${TAKEN[$name]:-}" ]]; do name="$base-$n.jpg"; n=$((n+1)); done
-  TAKEN["$name"]=1
-  if [[ $FORCE == 0 && -n "${ON_TABLET[$name]:-}" ]]; then
-    skipped=$((skipped+1)); continue
-  fi
-  TODO_SRC+=("$src"); TODO_NAME+=("$name")
-done
+# A photo's "fingerprint": shrink it to 9x8 grey pixels and note, for each pair
+# of neighbours in a row, whether it gets lighter. That gives 64 bits, kept as
+# two 32-bit numbers. Sets HI, LO, W and H; fails if the image can't be read.
+fingerprint() {
+  local px size r c i bit
+  size="$("${IM[@]}" "$1[0]" -auto-orient -format '%w %h' info: 2>/dev/null)" || return 1
+  read -r W H <<<"$size"
+  read -r -a px <<<"$("${IM[@]}" "$1[0]" -auto-orient -colorspace Gray -resize '9x8!' -depth 8 gray:- 2>/dev/null | od -An -v -tu1 | tr '\n' ' ')"
+  [[ ${#px[@]} -eq 72 ]] || return 1
+  HI=0; LO=0; bit=0
+  for ((r = 0; r < 8; r++)); do
+    for ((c = 0; c < 8; c++)); do
+      i=$((r * 9 + c))
+      if ((px[i] < px[i + 1])); then
+        if ((bit < 32)); then HI=$((HI | 1 << bit)); else LO=$((LO | 1 << (bit - 32))); fi
+      fi
+      bit=$((bit + 1))
+    done
+  done
+}
 
-if [[ $skipped -gt 0 ]]; then info "Skipping $skipped photo(s) already on the tablet (use --force to replace them)"; fi
-if [[ ${#TODO_SRC[@]} -eq 0 ]]; then info "Nothing new to push."; exit 0; fi
+# Fingerprints of the photos we're keeping or already have.
+K_NAME=(); K_HI=(); K_LO=(); K_W=(); K_H=()
+remember() { K_NAME+=("$1"); K_HI+=("$HI"); K_LO+=("$LO"); K_W+=("$W"); K_H+=("$H"); }
 
-if [[ $DRY_RUN == 1 ]]; then
-  info "Dry run: would convert and push ${#TODO_SRC[@]} photo(s):"
-  for i in "${!TODO_SRC[@]}"; do echo "  ${TODO_SRC[$i]}  ->  ${TODO_NAME[$i]}"; done
-  exit 0
+# Is the current fingerprint (HI, LO, W, H) a look-alike of known photo number $1?
+looks_like() {
+  local k=$1 a b d=0 x
+  # Same shape, within 2%.
+  a=$((W * K_H[k])); b=$((K_W[k] * H)); x=$((a > b ? a - b : b - a))
+  ((x * 50 <= a)) || return 1
+  for x in $((HI ^ K_HI[k])) $((LO ^ K_LO[k])); do
+    while ((x)); do
+      x=$((x & (x - 1))); d=$((d + 1))
+      ((d <= MAX_DIFF)) || return 1
+    done
+  done
+}
+
+# ---- what we already have ---------------------------------------------------
+
+make_workdir
+cleanup() { if [[ -n "${WORK:-}" ]]; then rm -rf "$WORK"; fi; }
+trap cleanup EXIT
+mkdir "$WORK/have" "$WORK/new" "$WORK/push"
+
+# The library is what's on the tablet, or with --out what's in that folder.
+LIBRARY=""
+if [[ -n "$OUT_DIR" ]]; then
+  [[ -d "$OUT_DIR" ]] && LIBRARY="$OUT_DIR"
+elif [[ ${#ON_TABLET[@]} -gt 0 ]]; then
+  info "Reading the photos already on the tablet, to compare"
+  "${ADB[@]}" pull "$DEST_DIR" "$(adb_path "$WORK/have")" >/dev/null ||
+    die "couldn't read the photos on the tablet, so can't check for duplicates"
+  LIBRARY="$WORK/have"
 fi
+
+declare -A USED=()           # names that are taken
+for name in "${!ON_TABLET[@]}"; do USED["$name"]=1; done
+if [[ -n "$LIBRARY" ]]; then
+  while IFS= read -r -d '' f; do
+    is_photo "$f" || continue
+    name="$(basename "$f")"; USED["$name"]=1
+    if fingerprint "$f"; then remember "$name"; else warn "can't compare with $name"; fi
+  done < <(find "$LIBRARY" -type f -print0 | sort -z)
+fi
+HAVE_COUNT=${#K_NAME[@]}
 
 # ---- convert ----------------------------------------------------------------
 
-make_workdir
-cleanup() { if [[ ${KEEP_WORK:-1} == 0 && -n "${WORK:-}" ]]; then rm -rf "$WORK"; fi; }
-trap cleanup EXIT
-
-info "Converting ${#TODO_SRC[@]} photo(s) (longest side ${MAX_SIDE}px, quality $QUALITY)"
-CONVERTED=(); failed=0
-for i in "${!TODO_SRC[@]}"; do
-  src="${TODO_SRC[$i]}"; out="$WORK/${TODO_NAME[$i]}"
+info "Converting ${#SOURCES[@]} photo(s) (longest side ${MAX_SIDE}px, quality $QUALITY)"
+failed=0
+ORDER=""                     # "pixels index" per converted photo
+F_HI=(); F_LO=(); F_W=(); F_H=()
+for i in "${!SOURCES[@]}"; do
+  src="${SOURCES[$i]}"; out="$WORK/new/$i.jpg"
   case "${src,,}" in
     *.heic|*.heif)
       if [[ $HEIC_OK == 0 ]]; then
@@ -276,9 +315,9 @@ for i in "${!TODO_SRC[@]}"; do
   esac
   # [0] takes the first frame of GIFs and multi-image files.
   if "${IM[@]}" "${src}[0]" "${orient[@]}" -resize "${MAX_SIDE}x${MAX_SIDE}>" \
-       -colorspace sRGB -strip -quality "$QUALITY" "$out" 2>"$WORK/.err"; then
-    CONVERTED+=("$out")
-    printf '  [%d/%d] %s\n' "$((i+1))" "${#TODO_SRC[@]}" "${TODO_NAME[$i]}"
+       -colorspace sRGB -strip -quality "$QUALITY" "$out" 2>"$WORK/.err" && fingerprint "$out"; then
+    F_HI[i]=$HI; F_LO[i]=$LO; F_W[i]=$W; F_H[i]=$H
+    ORDER+="$((W * H)) $i"$'\n'
   else
     warn "couldn't convert $src: $(head -c 300 "$WORK/.err")"
     if [[ "${src,,}" == *.hei[cf] ]] && grep -qi "no decoding plugin\|unsupported\|decoder" "$WORK/.err"; then
@@ -287,10 +326,50 @@ for i in "${!TODO_SRC[@]}"; do
     rm -f "$out"; failed=$((failed+1))
   fi
 done
-rm -f "$WORK/.err"
+
+# ---- drop duplicates and name the rest --------------------------------------
+
+# Largest first, so the best copy of a picture is the one that's kept.
+CONVERTED=(); skipped=0
+while read -r _ i; do
+  [[ -n "$i" ]] || continue
+  src="${SOURCES[$i]}"
+  HI=${F_HI[i]}; LO=${F_LO[i]}; W=${F_W[i]}; H=${F_H[i]}
+  base="$(basename "$src")"; base="${base%.*}"
+  name="$base.jpg"
+  match=""; replace=0
+  for k in "${!K_NAME[@]}"; do
+    looks_like "$k" || continue
+    match="${K_NAME[$k]}"
+    # --force replaces the photo of the same name, but only if it's the same picture.
+    if [[ $FORCE == 1 && $k -lt $HAVE_COUNT && "$match" == "$name" ]]; then replace=1; fi
+    break
+  done
+  if [[ -n "$match" && $FORCE == 0 ]]; then
+    echo "  duplicate, skipping: $src  (looks like $match)"
+    skipped=$((skipped+1)); continue
+  fi
+  # A different picture never overwrites one with the same name.
+  if [[ $replace == 0 ]]; then
+    n=2
+    while [[ -n "${USED[$name]:-}" ]]; do name="$base-$n.jpg"; n=$((n+1)); done
+  fi
+  USED["$name"]=1
+  remember "$name"
+  mv "$WORK/new/$i.jpg" "$WORK/push/$name"
+  CONVERTED+=("$WORK/push/$name")
+  if [[ $DRY_RUN == 1 ]]; then echo "  new: $src  ->  $name"; fi
+done < <(printf '%s' "$ORDER" | sort -k1,1nr -k2,2n)
+
+if [[ $DRY_RUN == 1 ]]; then
+  info "Dry run: would add ${#CONVERTED[@]}, skip $skipped duplicate(s), $failed failed. Nothing was changed."
+  exit $(( failed > 0 ))
+fi
 
 if [[ -n "$OUT_DIR" ]]; then
-  info "Done: ${#CONVERTED[@]} photo(s) in $WORK, $failed failed."
+  mkdir -p "$OUT_DIR"
+  if [[ ${#CONVERTED[@]} -gt 0 ]]; then cp "${CONVERTED[@]}" "$OUT_DIR/"; fi
+  info "Done: ${#CONVERTED[@]} photo(s) in $OUT_DIR, $skipped duplicate(s) skipped, $failed failed."
   exit $(( failed > 0 ))
 fi
 

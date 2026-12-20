@@ -23,3 +23,5 @@ Times are US Central (CST). Personal details such as email addresses and serial 
 | 08 | 2026-12-18 | [The app is on the tablet](08-2026-12-18-app-installed.md) |
 | 09 | 2026-12-18 | [The photo frame works](09-2026-12-18-photo-frame-working.md) |
 | 10 | 2026-12-19 | [A pixel-art title screen](10-2026-12-19-pixel-title-screen.md) |
+| 11 | 2026-12-19 | [The frame starts on boot](11-2026-12-19-start-on-boot.md) |
+| 12 | 2026-12-19 | [No more duplicates, and the real photos are on](12-2026-12-19-duplicates-and-real-photos.md) |
