@@ -32,6 +32,7 @@ Window {
     property bool frontIsA: true         // which image layer is in front
     property bool roundStarted: false    // first photo of this round has loaded
     property bool running: false
+    property bool booting: true          // start-up title animation is playing
 
     // ---------- Photo list ----------
     FolderListModel {
@@ -46,7 +47,10 @@ Window {
     }
 
     function filesChanged() {
-        if (files.count > 0 && !running) {
+        if (booting)
+            return
+        // Start, or start again if every photo had failed and the folder has changed.
+        if (files.count > 0 && (!running || (failuresInARow > 0 && mode === "photos" && !slideTimer.running))) {
             running = true
             failuresInARow = 0
             startRound()
@@ -253,18 +257,25 @@ Window {
         }
     }
 
-    // ---------- Messages ----------
-    Text {
-        anchors.centerIn: parent
-        width: parent.width * 0.8
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.Wrap
-        visible: files.count === 0 || root.failuresInARow >= files.count
-        text: files.count === 0
-              ? "No photos yet.\nCopy photos into " + root.photoFolder
-              : "None of the photos in " + root.photoFolder + " could be opened."
-        color: "#ccffffff"
-        font.pixelSize: Math.round(root.height * 0.04)
+    // ---------- Title screen ----------
+    // At start-up, with no photos, or when none of them will open.
+    TitleScreen {
+        id: titleScreen
+        anchors.fill: parent
+        readonly property bool allFailed: files.count > 0 && root.failuresInARow >= files.count
+        opacity: (root.booting || files.count === 0 || allFailed) ? 1 : 0
+        visible: opacity > 0
+        message: root.booting ? "" : files.count === 0 ? "empty" : allFailed ? "failed" : ""
+        Behavior on opacity { NumberAnimation { duration: root.fadeMs } }
+    }
+
+    Timer {
+        interval: 5000                   // length of the start-up animation
+        running: true
+        onTriggered: {
+            root.booting = false
+            root.filesChanged()
+        }
     }
 
     // Escape quits (handy when testing on a desktop).
@@ -276,6 +287,7 @@ Window {
     // Keep the screen on while the frame is showing (Ubuntu Touch).
     // Done this way so the app still runs on a desktop without QtSystemInfo.
     Component.onCompleted: {
+        titleScreen.play()
         try {
             Qt.createQmlObject('import QtSystemInfo 5.0; ScreenSaver { screenSaverEnabled: false }',
                                root, "keepAwake")

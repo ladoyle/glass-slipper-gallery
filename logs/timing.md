@@ -21,6 +21,7 @@ How long the photo frame project takes, phase by phase. Times are US Central (CS
 | 2026-12-18 23:16 | App installed on the tablet and showing in the app drawer |
 | 2026-12-18 23:47 | Test photos showing and the app keeping the screen on (version 1.0.1) |
 | 2026-12-18 23:53 | Work logged and project paused with a working frame |
+| 2026-12-19 22:06 | Pixel title screen (version 1.1.0) designed, built, installed and confirmed on the tablet |
 
 ## Phases
 
@@ -34,6 +35,7 @@ How long the photo frame project takes, phase by phase. Times are US Central (CS
 | 4. Install Ubuntu Touch | 12-16 ~21:50 | 12-17 00:01 | ~2 h | Includes fixing the installer connection; first-boot setup on the tablet may still be pending |
 | 5. Build, install and test the app | 12-15 23:20 | | | Installed (12-18); photos and screen-on confirmed with 1.0.1 |
 | 5b. Photo upload script | 12-18 11:29 | 12-18 11:40 | ~11 min | HEIC conversion, rotation, resize and adb push in one command, plus a Claude skill |
+| 5c. Pixel title screen | 12-19 | 12-19 22:06 | not tracked | Design, start-up animation, version 1.1.0 |
 | 6. Start on boot and finishing touches | | | | |
 
-**Elapsed so far:** about 78 h 20 min (12-15 17:27 → 12-18 23:47), including breaks and the night between sessions. Hands-on time is far less.
+**Elapsed so far:** about 100 h 40 min (12-15 17:27 → 12-19 22:06), including breaks and the night between sessions. Hands-on time is far less.

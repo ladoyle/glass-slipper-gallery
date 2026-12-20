@@ -1,6 +1,6 @@
 # Checkpoint: Glass Slipper Gallery
 
-Saved 2026-12-18 23:53 CST: paused. The tablet works as a photo frame; the user will come back later.
+Saved 2026-12-19 22:06 CST: title screen (1.1.0) confirmed on the tablet; start on boot is next.
 
 ## Done
 
@@ -23,7 +23,8 @@ Saved 2026-12-18 23:53 CST: paused. The tablet works as a photo frame; the user 
 - [x] **Photo upload script** `scripts/push-photos.sh` (WSL): HEIC/other formats to JPEG, auto-rotate, longest side 1280 px, `adb push` to `/home/phablet/Pictures/Frame`, skips names already there. Prefers Windows `adb.exe` via WSL interop (no usbipd), falls back to Linux `adb`; `--connect IP` for Wi-Fi, `--dry-run`, `--out DIR`. Tested here with a fake adb only.
   - WSL needs `sudo apt install imagemagick libheif-plugin-libde265` (HEVC decoder for HEIC). Not installed on the user's PC yet.
 - [x] **Claude skill** `.claude/skills/push-photos/SKILL.md` runs the script (dry run first).
-- [x] Logs: milestones 01 to 09 and `timing.md` are up to date.
+- [x] Pixel title screen (`app/qml/TitleScreen.qml`): 5 s start animation, also shown with no photos or when all fail. Version 1.1.0 installed.
+- [x] Logs: milestones 01 to 10 and `timing.md` are up to date.
 
 ## Next steps
 
