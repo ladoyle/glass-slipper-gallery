@@ -1,6 +1,6 @@
 # Checkpoint: Glass Slipper Gallery
 
-Saved 2026-12-19 23:23 CST: storybook clock (1.2.0) confirmed on the tablet; final checks before gifting remain.
+Saved 2026-12-19 23:26 CST: development is finished.
 
 ## Done
 
@@ -20,8 +20,8 @@ Saved 2026-12-19 23:23 CST: storybook clock (1.2.0) confirmed on the tablet; fin
 - [x] Bootloader unlocked with `fastboot flashing unlock_critical` (run from Windows), confirmed on the tablet. The tablet was wiped and booted to Android's setup screen.
 - [x] **Ubuntu Touch 24.04 stable installed** with the UBports Installer (Windows). The tablet finished its first-boot updates. Wi-Fi and time zone are set, and Developer mode is on (it required setting a PIN; not recorded here). Updated on the tablet through System Settings to Ubuntu Touch 24.04-2.3.
   - Gotchas: don't touch the Touch recovery menu while the installer pushes files (pressing Reboot dropped the connection; closing and reopening the installer fixed it). On the Android side, USB mode must be PTP for `adb devices` to list the tablet.
-- [x] **Photo upload script** `scripts/push-photos.sh` (WSL): HEIC/other formats to JPEG, auto-rotate, longest side 1280 px, `adb push` to `/home/phablet/Pictures/Frame`, skips names already there. Prefers Windows `adb.exe` via WSL interop (no usbipd), falls back to Linux `adb`; `--connect IP` for Wi-Fi, `--dry-run`, `--out DIR`. Tested here with a fake adb only.
-  - WSL needs `sudo apt install imagemagick libheif-plugin-libde265` (HEVC decoder for HEIC). Not installed on the user's PC yet.
+- [x] **Photo upload script** `scripts/push-photos.sh` (WSL): HEIC/other formats to JPEG, auto-rotate, longest side 1280 px, `adb push` to `/home/phablet/Pictures/Frame`, skips look-alike duplicates. Prefers Windows `adb.exe` via WSL interop (no usbipd), falls back to Linux `adb`; `--connect IP` for Wi-Fi, `--dry-run`, `--out DIR`. Confirmed on the real tablet; run it outside the Claude sandbox, which blocks Windows `adb.exe`.
+  - WSL needs `sudo apt install imagemagick libheif-plugin-libde265` (HEVC decoder for HEIC). HEIC conversion works on the user's PC.
 - [x] **Claude skill** `.claude/skills/push-photos/SKILL.md` runs the script (dry run first).
 - [x] Pixel title screen (`app/qml/TitleScreen.qml`): 5 s start animation, also shown with no photos or when all fail. Version 1.1.0 installed.
 - [x] Logs: milestones 01 to 13 and `timing.md` are up to date.
@@ -38,16 +38,15 @@ Saved 2026-12-19 23:23 CST: storybook clock (1.2.0) confirmed on the tablet; fin
 4. ~~Photos~~ `scripts/push-photos.sh` works over USB on the real tablet (6 photos, HEICs upright after conversion). Wi-Fi adb is still untested.
 5. Optional: preview the QML with `qmlscene` first.
 6. ~~Start on boot~~ Done: `scripts/glass-slipper-gallery-autostart.service`, enabled on the tablet. PIN kept so Developer mode stays on.
-7. **Before gifting:** change the PIN, watch a full pass of the photos, check the case for battery swelling, overnight run. (Photos are added.)
-8. Add a log milestone and update `logs/timing.md` after each step.
+7. ~~Before gifting~~ Closed: PIN, photo pass, battery check and overnight run are the user's own checks, not development work.
+8. Add a log milestone and update `logs/timing.md` if development resumes.
 
 ## Future ideas (not started)
 
 - In-app settings screen (timings, clock style, folder) using `Qt.labs.settings` or `QtQuick.LocalStorage`.
-- Custom clock animations, tested for performance on the tablet's chip.
 - Easier photo adding without the PC: MTP, `scp` over Wi-Fi, or an in-app option. (The upload script covers the PC route.)
 
-- User request (not needed before gifting): simplify getting photos from an iPhone to the frame, without the PC, cable and conversion script. Also wants configurable image timing and animations behind the clock screen. Open for design: same Wi-Fi or remote adding, and whether the recipient adds photos too (asked, not yet answered).
+- User request (not needed before gifting): simplify getting photos from an iPhone to the frame, without the PC, cable and conversion script. Also wants configurable image timing and animations behind the clock screen (the storybook clock covers the animations). Open for design: same Wi-Fi or remote adding, and whether the recipient adds photos too (asked, not yet answered).
 
 ## Open questions
 

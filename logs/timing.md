@@ -25,6 +25,7 @@ How long the photo frame project takes, phase by phase. Times are US Central (CS
 | 2026-12-19 22:20 | Start on boot working |
 | 2026-12-19 22:40 | Duplicate detection added and the real photos uploaded (60 on the frame) |
 | 2026-12-19 23:23 | Storybook clock (version 1.2.0) confirmed on the tablet |
+| 2026-12-19 23:26 | Development finished |
 
 ## Phases
 
@@ -35,12 +36,12 @@ How long the photo frame project takes, phase by phase. Times are US Central (CS
 | 1b. Name, logo and git repo | 12-15 22:40 | 12-15 22:53 | ~15 min | Shortlist, rename, repo setup |
 | 2. Install tools | 12-15 23:06 | 12-15 23:33 | ~27 min | Docker Desktop was the only missing tool; first `clickable build` also done |
 | 3. Back up and unlock the tablet | 12-16 21:13 | 12-16 21:49 | | Backup, details and battery check, then unlocked; a Windows fastboot driver had to be installed |
-| 4. Install Ubuntu Touch | 12-16 ~21:50 | 12-17 00:01 | ~2 h | Includes fixing the installer connection; first-boot setup on the tablet may still be pending |
-| 5. Build, install and test the app | 12-15 23:20 | | | Installed (12-18); photos and screen-on confirmed with 1.0.1 |
+| 4. Install Ubuntu Touch | 12-16 ~21:50 | 12-17 00:01 | ~2 h | Includes fixing the installer connection; first-boot setup done 12-18 |
+| 5. Build, install and test the app | 12-15 23:20 | 12-18 23:47 | not tracked | Installed (12-18); photos and screen-on confirmed with 1.0.1 |
 | 5b. Photo upload script | 12-18 11:29 | 12-18 11:40 | ~11 min | HEIC conversion, rotation, resize and adb push in one command, plus a Claude skill |
 | 5c. Pixel title screen | 12-19 | 12-19 22:06 | not tracked | Design, start-up animation, version 1.1.0 |
 | 5d. Duplicate detection and real photos | 12-19 | 12-19 22:40 | not tracked | Look-alike check in the upload script |
 | 5e. Storybook clock | 12-19 | 12-19 23:23 | not tracked | Castle, carriage and midnight change, version 1.2.0 |
-| 6. Start on boot and finishing touches | 12-19 | | | Start on boot working and photos added; PIN and checks remain |
+| 6. Start on boot and finishing touches | 12-19 | 12-19 23:26 | not tracked | Start on boot working and photos added; pre-gift checks are the owner's, outside development |
 
-**Elapsed so far:** about 101 h 56 min (12-15 17:27 → 12-19 23:23), including breaks and the night between sessions. Hands-on time is far less.
+**Total elapsed:** about 101 h 59 min (12-15 17:27 → 12-19 23:26), including breaks and the night between sessions. Hands-on time is far less.

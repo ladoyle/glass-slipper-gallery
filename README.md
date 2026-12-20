@@ -12,7 +12,10 @@ An old Android tablet (a Lenovo Tab M10 HD, TB-X306F) given a second life as a d
 | Path | What it is |
 |---|---|
 | `app/` | The Ubuntu Touch app: pure QML, packaged with [clickable](https://clickable-ut.dev) |
-| `app/qml/Main.qml` | The whole app. Timings are settings at the top of the file. |
+| `app/qml/Main.qml` | The slideshow. Timings are settings at the top of the file. |
+| `app/qml/TitleScreen.qml`, `app/qml/ClockScene.qml` | The pixel title screen and the storybook clock |
+| `scripts/make-clock-art.py` | Draws the clock art in `app/assets/clock/` |
+| `scripts/glass-slipper-gallery-autostart.service` | Opens the app after the tablet starts |
 | `scripts/push-photos.sh` | Converts photos (HEIC too), fixes rotation, shrinks them and pushes them to the tablet |
 | `.claude/skills/push-photos/` | Claude Code skill for moving photos to the tablet |
 | `logs/` | The build log: milestone snapshots and a timing report |

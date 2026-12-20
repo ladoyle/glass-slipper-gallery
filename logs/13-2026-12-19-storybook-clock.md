@@ -22,6 +22,4 @@ Version 1.2.0 is on the tablet. The plain full-screen clock is now an 8-bit nigh
 
 ## Next steps
 
-1. Watch the midnight change on the tablet.
-2. Set the PIN that will be handed over with the gift.
-3. Check the case for battery swelling, and leave the frame running overnight.
+Development is finished. The remaining pre-gift checks (midnight change, PIN, battery, overnight run) are done by the owner.
