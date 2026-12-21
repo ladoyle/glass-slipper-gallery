@@ -26,6 +26,7 @@ How long the photo frame project takes, phase by phase. Times are US Central (CS
 | 2026-12-19 22:40 | Duplicate detection added and the real photos uploaded (60 on the frame) |
 | 2026-12-19 23:23 | Storybook clock (version 1.2.0) confirmed on the tablet |
 | 2026-12-19 23:26 | Development finished |
+| 2026-12-21 11:06 | Project marked complete and ready to gift; next-step notes written |
 
 ## Phases
 
@@ -43,5 +44,8 @@ How long the photo frame project takes, phase by phase. Times are US Central (CS
 | 5d. Duplicate detection and real photos | 12-19 | 12-19 22:40 | not tracked | Look-alike check in the upload script |
 | 5e. Storybook clock | 12-19 | 12-19 23:23 | not tracked | Castle, carriage and midnight change, version 1.2.0 |
 | 6. Start on boot and finishing touches | 12-19 | 12-19 23:26 | not tracked | Start on boot working and photos added; pre-gift checks are the owner's, outside development |
+| 7. Wrap-up | 12-21 | 12-21 11:06 | ~10 min | Marked complete; ideas for later in `docs/NEXT-STEPS.md` |
 
 **Total elapsed:** about 101 h 59 min (12-15 17:27 → 12-19 23:26), including breaks and the night between sessions. Hands-on time is far less.
+
+The project was marked complete on 2026-12-21 11:06 CST, after the owner's pre-gift checks.

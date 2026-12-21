@@ -1,6 +1,6 @@
 # Checkpoint: Glass Slipper Gallery
 
-Saved 2026-12-19 23:26 CST: development is finished.
+Saved 2026-12-21 11:06 CST: **the project is complete** (version 1.2.0) and ready to gift.
 
 ## Done
 
@@ -30,23 +30,14 @@ Saved 2026-12-19 23:26 CST: development is finished.
 
 - [x] Storybook clock (`app/qml/ClockScene.qml`, art from `scripts/make-clock-art.py`), midnight pumpkin and mice. Version 1.2.0 installed; midnight not yet watched on the tablet.
 
+- [x] Project marked complete (log 14, README status, timing). Later work is planned in `docs/NEXT-STEPS.md`.
+
 ## Next steps
 
-1. ~~Check adb and framework~~ Done: `adb` works from Windows, and the tablet has `ubuntu-touch-24.04-1.x` and `2.x`, so the manifest is fine as is.
-2. ~~Sideload~~ Done: installed with `adb push` + `gdbus call ... com.lomiri.click.Install` (no `pkcon` on 24.04; see log 08).
-3. ~~Confirm on the tablet~~ Done: 1.0.1 installed, 6 photos show, screen stays on with the system set to sleep. (User had set idle sleep to Never as a stopgap, then shortened it to test.)
-4. ~~Photos~~ `scripts/push-photos.sh` works over USB on the real tablet (6 photos, HEICs upright after conversion). Wi-Fi adb is still untested.
-5. Optional: preview the QML with `qmlscene` first.
-6. ~~Start on boot~~ Done: `scripts/glass-slipper-gallery-autostart.service`, enabled on the tablet. PIN kept so Developer mode stays on.
-7. ~~Before gifting~~ Closed: PIN, photo pass, battery check and overnight run are the user's own checks, not development work.
-8. Add a log milestone and update `logs/timing.md` if development resumes.
+None required. If development resumes, start from `docs/NEXT-STEPS.md`:
 
-## Future ideas (not started)
+1. Settings screen on the tablet for photo and clock timing (`Qt.labs.settings`, opened by a hidden gesture).
+2. Holiday themes for the clock scene, chosen in settings or automatically by date.
+3. Sending photos straight from a phone. Recommended: a small upload page served by the tablet on home Wi-Fi, shrinking photos in the phone's browser. Still open: does the recipient add photos too, and is remote adding needed?
 
-- In-app settings screen (timings, clock style, folder) using `Qt.labs.settings` or `QtQuick.LocalStorage`.
-- Easier photo adding without the PC: MTP, `scp` over Wi-Fi, or an in-app option. (The upload script covers the PC route.)
-
-- User request (not needed before gifting): simplify getting photos from an iPhone to the frame, without the PC, cable and conversion script. Also wants configurable image timing and animations behind the clock screen (the storybook clock covers the animations). Open for design: same Wi-Fi or remote adding, and whether the recipient adds photos too (asked, not yet answered).
-
-## Open questions
-
+Add a log milestone and update `logs/timing.md` when work starts again. Wi-Fi adb (`push-photos.sh --connect`) is still untested on the real tablet.

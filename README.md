@@ -2,6 +2,8 @@
 
 An old Android tablet (a Lenovo Tab M10 HD, TB-X306F) given a second life as a dedicated photo frame running **Ubuntu Touch**, made as a gift.
 
+**Status: complete (version 1.2.0), ready to gift.** Ideas for later fine-tuning are in [`docs/NEXT-STEPS.md`](docs/NEXT-STEPS.md).
+
 - Shuffled photos, 12 per round, 10 seconds each, with soft cross-fades
 - A small 12-hour clock in the corner of the photos
 - A full-screen 8-bit storybook clock with the date for one minute between rounds, with a midnight surprise
@@ -18,6 +20,7 @@ An old Android tablet (a Lenovo Tab M10 HD, TB-X306F) given a second life as a d
 | `scripts/glass-slipper-gallery-autostart.service` | Opens the app after the tablet starts |
 | `scripts/push-photos.sh` | Converts photos (HEIC too), fixes rotation, shrinks them and pushes them to the tablet |
 | `.claude/skills/push-photos/` | Claude Code skill for moving photos to the tablet |
+| `docs/NEXT-STEPS.md` | Developer notes for later work: settings screen, holiday themes, phone uploads |
 | `logs/` | The build log: milestone snapshots and a timing report |
 | `tablet-photo-frame-plan.txt` | The original plan and tablet specs |
 
