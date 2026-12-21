@@ -32,7 +32,12 @@ DEVELOPER = [
 
 
 def owner(rel):
-    """Return 'user', 'art', 'developer' or 'main' for a repo-relative path."""
+    """Return 'user', 'art', 'developer' or 'main' for a repo-relative path.
+
+    Order matters: the most specific lists are checked first. Art paths inside
+    app/ and scripts/ match ART before the broad DEVELOPER patterns are tried,
+    so they belong to art, and the developer is blocked from them.
+    """
     if any(fnmatch.fnmatch(rel, p) for p in USER_OWNED):
         return "user"
     if any(fnmatch.fnmatch(rel, p) for p in ART):
