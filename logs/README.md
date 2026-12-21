@@ -27,3 +27,4 @@ Times are US Central (CST). Personal details such as email addresses and serial 
 | 12 | 2026-12-19 | [No more duplicates, and the real photos are on](12-2026-12-19-duplicates-and-real-photos.md) |
 | 13 | 2026-12-19 | [A storybook clock](13-2026-12-19-storybook-clock.md) |
 | 14 | 2026-12-21 | [Complete and ready to gift](14-2026-12-21-complete.md) |
+| 15 | 2026-12-21 | [A developer and an artist for the next round](15-2026-12-21-claude-subagents.md) |

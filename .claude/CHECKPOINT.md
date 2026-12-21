@@ -32,9 +32,11 @@ Saved 2026-12-21 11:06 CST: **the project is complete** (version 1.2.0) and read
 
 - [x] Project marked complete (log 14, README status, timing). Later work is planned in `docs/NEXT-STEPS.md`.
 
+- [x] Subagents (2026-12-21 12:11 CST, log 15): `.claude/agents/developer.md` and `.claude/agents/art.md`, with file ownership in `CLAUDE.md` and enforced per agent by `.claude/hooks/ownership_guard.py` (needs `python3`; hooks only run once the folder is trusted in Claude Code). Not yet tried on a real task.
+
 ## Next steps
 
-None required. If development resumes, start from `docs/NEXT-STEPS.md`:
+None required. If development resumes, start from `docs/NEXT-STEPS.md`, delegating app work to the `developer` agent and art to the `art` agent:
 
 1. Settings screen on the tablet for photo and clock timing (`Qt.labs.settings`, opened by a hidden gesture).
 2. Holiday themes for the clock scene, chosen in settings or automatically by date.

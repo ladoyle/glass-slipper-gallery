@@ -20,6 +20,7 @@ An old Android tablet (a Lenovo Tab M10 HD, TB-X306F) given a second life as a d
 | `scripts/glass-slipper-gallery-autostart.service` | Opens the app after the tablet starts |
 | `scripts/push-photos.sh` | Converts photos (HEIC too), fixes rotation, shrinks them and pushes them to the tablet |
 | `.claude/skills/push-photos/` | Claude Code skill for moving photos to the tablet |
+| `.claude/agents/` | Claude Code subagents: `developer` (app and service code) and `art` (art, animation, screenshots); ownership is in `CLAUDE.md` |
 | `docs/NEXT-STEPS.md` | Developer notes for later work: settings screen, holiday themes, phone uploads |
 | `logs/` | The build log: milestone snapshots and a timing report |
 | `tablet-photo-frame-plan.txt` | The original plan and tablet specs |
