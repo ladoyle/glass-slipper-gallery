@@ -38,6 +38,6 @@ None required. If development resumes, start from `docs/NEXT-STEPS.md`:
 
 1. Settings screen on the tablet for photo and clock timing (`Qt.labs.settings`, opened by a hidden gesture).
 2. Holiday themes for the clock scene, chosen in settings or automatically by date.
-3. Sending photos straight from a phone. Recommended: a small upload page served by the tablet on home Wi-Fi, shrinking photos in the phone's browser. Still open: does the recipient add photos too, and is remote adding needed?
+3. Sending photos straight from a phone. Decided: a small upload page served by the tablet on home Wi-Fi, shrinking photos in the phone's browser. The recipient is the main uploader, from home, so design it for them (QR code, one button, manage photos).
 
 Add a log milestone and update `logs/timing.md` when work starts again. Wi-Fi adb (`push-photos.sh --connect`) is still untested on the real tablet.
